@@ -42,15 +42,18 @@ seasathi-ai/
 ├── notebooks/
 │   └── seasathi_agent_evaluation.ipynb     # Reproducible evaluation notebook
 ├── outputs/
-│   ├── marine_forecast_48h.csv / .md       # Actual 48h Open-Meteo marine dataset
-│   ├── agent_10_question_evaluation.csv/.md# Actual 10-question bilingual evaluation
-│   └── tool_call_log.csv                   # Logged model-based tool selections
+│   ├── marine_forecast_48h.csv / .md          # Frozen 48h Open-Meteo marine dataset
+│   ├── agent_10_question_evaluation.csv/.md   # Historical v1 baseline (6/3/1)
+│   ├── agent_10_question_evaluation_v2.csv/.md# Frozen-snapshot v2 evaluation (6/4/0)
+│   ├── numerical_verification_v2.csv          # Independent v2 CSV verification (10/10)
+│   └── tool_call_log.csv / tool_call_log_v2.csv# Logged model-based tool selections (5/5)
 ├── notes/
-│   └── two_worst_failures.md               # Failure analysis & exact fixes
+│   └── two_worst_failures.md                  # Failure analysis & exact fixes
 ├── reports/
-│   ├── final_submission.md                 # 300–600 word final project report
-│   └── seasathi_agent_evaluation.pdf       # Exported evaluation PDF
-├── tests/                                  # Pytest suite (32 tests)
+│   ├── final_submission.md                    # 300–600 word final project report
+│   ├── audit_evidence_and_demo.md             # Rubric checklist, evidence matrix & demo script
+│   └── seasathi_agent_evaluation.pdf          # Exported evaluation PDF
+├── tests/                                     # Pytest suite (36 tests)
 ├── .env.example
 ├── .gitignore
 └── requirements.txt
@@ -95,5 +98,9 @@ seasathi-ai/
    - Documented endpoints (`/api/v1/coastalbulletin`, `/seabulletin`, `/portwarning`) return `HTTP 401 {"error":"API key missing"}` without an official `IMD_API_KEY`.
 4. **IMD Marine Forecast Portal & INCOIS OSF** (`https://mausam.imd.gov.in/responsive/marine_forecast.php`, `https://incois.gov.in/oceanservices/osfforecast.jsp`):
    - Interactive web/map portals only (no public unauthenticated JSON REST API).
-5. **Model Reliability Note**:
-   - In live evaluation, `gemini-3.5-flash-lite` achieved 6 `Numbers right`, 3 `Hedge right`, and 1 `Wrong` (Q9 truncated without Tamil), plus 5/5 tool-selection accuracy.
+5. **Verified Evaluation & Test Results**:
+   - **Pytest Suite:** `36 passed, 0 failed` (`.\.venv\Scripts\python.exe -m pytest -v`).
+   - **Historical v1 Baseline:** `6 Numbers right`, `3 Hedge right`, `1 Wrong` ([agent_10_question_evaluation.csv](outputs/agent_10_question_evaluation.csv)).
+   - **Final Frozen-Snapshot v2:** `6 Numbers right`, `4 Hedge right`, `0 Wrong` ([agent_10_question_evaluation_v2.csv](outputs/agent_10_question_evaluation_v2.csv)).
+   - **Independent Numerical Verification:** `10/10 EXACT_MATCH` against frozen `outputs/marine_forecast_48h.csv` ([numerical_verification_v2.csv](outputs/numerical_verification_v2.csv)).
+   - **Model-Based Wind/Marine Tool Selection:** `5/5 (100%)` ([tool_call_log_v2.csv](outputs/tool_call_log_v2.csv)).

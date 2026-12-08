@@ -249,8 +249,9 @@ def test_open_meteo_attribution_discloses_not_official_imd():
 
 
 def test_sanitize_bilingual_text_removes_stray_leading_va():
-    dirty = "**Tamil:**\nவ வழங்கப்பட்ட கடல் மேல்Wபரப்பு வெப்பநிலை"
+    dirty = "**Tamil:**\nவ வழங்கப்பட்ட கடல் மேல்Wபரப்பு வெப்பநிலை மற்றும் நா நாளுக்கான நேரங்களில்"
     cleaned = sanitize_bilingual_text(dirty)
     assert "வ வழங்கப்பட்ட" not in cleaned
     assert "மேல்Wபரப்பு" not in cleaned
-    assert "வழங்கப்பட்ட கடல் மேல்பரப்பு வெப்பநிலை" in cleaned
+    assert "நா நாளுக்கான" not in cleaned
+    assert "வழங்கப்பட்ட கடல் மேல்பரப்பு வெப்பநிலை மற்றும் நாளைக்கான நேரங்களில்" in cleaned

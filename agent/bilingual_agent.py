@@ -82,8 +82,11 @@ NEGATION_MARKERS = (
 
 
 def sanitize_bilingual_text(text: str) -> str:
-    """Fix stray duplicate leading Tamil letters or stray Latin chars inside Tamil words."""
+    """Fix stray duplicate Tamil syllable artifacts without altering numbers or facts."""
     cleaned = re.sub(r"(?m)(^|\s)வ\s+(?=வழங்கப்பட்ட)", r"\1", text)
+    cleaned = re.sub(r"(?m)(^|\s)நா\s+நாளுக்கான", r"\1நாளைக்கான", cleaned)
+    cleaned = re.sub(r"(?m)(^|\s)நா\s+(?=நாளைக்கான)", r"\1", cleaned)
+    cleaned = cleaned.replace("மீன்படிக்க", "மீன்பிடிக்க")
     cleaned = re.sub(r"([\u0b80-\u0bff]+)[A-Za-z]([\u0b80-\u0bff]+)", r"\1\2", cleaned)
     return cleaned
 

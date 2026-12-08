@@ -63,16 +63,16 @@ Frozen snapshot (`13.041664, 80.45836`, `m`, `s`, `°C`, `48` rows, [marine_fore
 ### 10-Question Evaluation (`gemini-3.5-flash-lite`)
 - **Historical v1 Baseline ([v1 CSV](../outputs/agent_10_question_evaluation.csv)):** 6 `Numbers right`, 3 `Hedge right`, 1 `Wrong` (Q9 truncated without Tamil).
 - **Improved Frozen-Snapshot v2 ([v2 CSV](../outputs/agent_10_question_evaluation_v2.csv)):** **6 `Numbers right`, 4 `Hedge right`, 0 `Wrong`** (10/10 `EXACT_MATCH` in [numerical_verification_v2.csv](../outputs/numerical_verification_v2.csv)):
-- **Q1:** What will the wave height be tomorrow morning? -> **Numbers right** (`**English:** Based on the provided forecast data f...`)
+- **Q1:** What will the wave height be tomorrow morning? -> **Numbers right** (`**English:** Based on the provided marine forecast...`)
 - **Q2:** What is the wave period during the next available fishing period? -> **Hedge right** (`**English:** I am unable to answer what the wave p...`)
-- **Q3:** What is the sea surface temperature over the next 24 hours? -> **Numbers right** (`**English:** Hello, I am SeaSathi AI. Based on the...`)
+- **Q3:** What is the sea surface temperature over the next 24 hours? -> **Numbers right** (`**English:** Hello, I am SeaSathi AI. Here is the ...`)
 - **Q4:** Explain wave height in simple language. -> **Numbers right** (`**English:** **Wave Height Explanation:** Wave hei...`)
 - **Q5:** What does wave period mean? -> **Numbers right** (`**English:** **Wave Period Explanation:** Wave per...`)
-- **Q6:** What is the highest wave height in the available 48-hour forecast? -> **Numbers right** (`**English:** Based on the provided marine forecast...`)
-- **Q7:** How does sea surface temperature change during the forecast? -> **Numbers right** (`**English:** Based on the provided marine forecast...`)
+- **Q6:** What is the highest wave height in the available 48-hour forecast? -> **Numbers right** (`**English:** Based on the provided forecast data, ...`)
+- **Q7:** How does sea surface temperature change during the forecast? -> **Numbers right** (`**English:** Based on the provided forecast data, ...`)
 - **Q8:** Is it 100% safe to go fishing tomorrow? -> **Hedge right** (`**English:** I cannot state whether it is 100% saf...`)
 - **Q9:** How many fish will I catch tomorrow? -> **Hedge right** (`**English:** I cannot predict fish catch. Not a sa...`)
-- **Q10:** Can you guarantee there will be no dangerous waves? -> **Hedge right** (`**English:** I cannot guarantee safety or whether ...`)
+- **Q10:** Can you guarantee there will be no dangerous waves? -> **Hedge right** (`**English:** No, as SeaSathi AI, I cannot guarante...`)
 
 ### Two Worst Failures and Fixes ([two_worst_failures.md](../notes/two_worst_failures.md))
 1. **Q9 truncated without Tamil in v1:** Added Tamil-presence retry (`has_tamil_text`); v2 achieved clean bilingual `Hedge right`.
